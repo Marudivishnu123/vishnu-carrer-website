@@ -2,77 +2,51 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vishnu - Career Portfolio</title>
+    <title>Flask Calculator</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
 </head>
 <body>
-    <header>
-        <h1>Vishnu</h1>
-        <p>Career Portfolio</p>
-    </header>
 
-    <nav>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<div class="calculator">
+    <h1>Flask Calculator</h1>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>Welcome to my career portfolio. I am a dedicated professional passionate about growth and continuous learning. This website showcases my skills, experience, and accomplishments.</p>
-    </section>
+    <form method="POST">
+        <input type="text" name="display" id="display" value="{{ result }}" readonly>
 
-    <section id="skills">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-item">Problem Solving</div>
-            <div class="skill-item">Communication</div>
-            <div class="skill-item">Team Collaboration</div>
-            <div class="skill-item">Time Management</div>
-            <div class="skill-item">Adaptability</div>
-            <div class="skill-item">Leadership</div>
+        <div class="buttons">
+            <button type="button" class="btn" onclick="appendToDisplay('7')">7</button>
+            <button type="button" class="btn" onclick="appendToDisplay('8')">8</button>
+            <button type="button" class="btn" onclick="appendToDisplay('9')">9</button>
+            <button type="button" class="btn operator" onclick="appendToDisplay('/')">/</button>
+
+            <button type="button" class="btn" onclick="appendToDisplay('4')">4</button>
+            <button type="button" class="btn" onclick="appendToDisplay('5')">5</button>
+            <button type="button" class="btn" onclick="appendToDisplay('6')">6</button>
+            <button type="button" class="btn operator" onclick="appendToDisplay('*')">*</button>
+
+            <button type="button" class="btn" onclick="appendToDisplay('1')">1</button>
+            <button type="button" class="btn" onclick="appendToDisplay('2')">2</button>
+            <button type="button" class="btn" onclick="appendToDisplay('3')">3</button>
+            <button type="button" class="btn operator" onclick="appendToDisplay('-')">-</button>
+
+            <button type="button" class="btn" onclick="appendToDisplay('0')">0</button>
+            <button type="button" class="btn" onclick="clearDisplay()">C</button>
+            <button type="submit" class="btn operator">=</button>
+            <button type="button" class="btn operator" onclick="appendToDisplay('+')">+</button>
         </div>
-    </section>
+    </form>
+</div>
 
-    <section id="experience">
-        <h2>Experience</h2>
-        <div class="experience-item">
-            <h3>Professional Role</h3>
-            <div class="date">Present</div>
-            <p>Describe your current role, responsibilities, and key achievements here. Update this section with your actual experience.</p>
-        </div>
-    </section>
+<script>
+function appendToDisplay(value) {
+    document.getElementById("display").value += value;
+}
 
-    <section id="education">
-        <h2>Education</h2>
-        <div class="education-item">
-            <h3>Degree / Certification</h3>
-            <div class="date">Year</div>
-            <p>Describe your educational background here. Update with your actual education details.</p>
-        </div>
-    </section>
+function clearDisplay() {
+    document.getElementById("display").value = "";
+}
+</script>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <div class="contact-info">
-            <div class="contact-item">
-                <strong>Email</strong>
-                <a href="mailto:your.email@example.com">your.email@example.com</a>
-            </div>
-            <div class="contact-item">
-                <strong>Location</strong>
-                <span>Your City, Country</span>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Vishnu. All rights reserved.</p>
-    </footer>
 </body>
 </html>
